@@ -1,20 +1,29 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useEffect } from 'react';
+
+import HomeScreen from './src/screens/HomeScreen';
+import AddLivroScreen from './src/screens/AddLivroScreen';
+import ListLivroScreen from './src/screens/ListLivroScreen';
+import EditLivroScreen from './src/screens/EditLivroScreen';
+import { createTable } from './src/database/db';
+
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
+  useEffect(() => {
+    createTable();
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name="Home" component={HomeScreen} options={{ title: 'Início' }} />
+        <Stack.Screen name="Add" component={AddLivroScreen} options={{ title: 'Cadastrar Livro' }} />
+        <Stack.Screen name="List" component={ListLivroScreen} options={{ title: 'Lista de Livros' }} />
+        <Stack.Screen name="Edit" component={EditLivroScreen} options={{ title: 'Editar Livro' }} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
